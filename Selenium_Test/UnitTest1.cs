@@ -9,11 +9,16 @@
         public class AddJourneyUiTest : IDisposable
         {
             private const string BaseUrl = "http://localhost:5173";
+
+            //private const string BaseUrl2 = "https://smart-station-rest-d0db4913-f4c3exh7gxd6fvhh.westeurope-01.azurewebsites.net/";
+
             private readonly IWebDriver _driver;
             private readonly WebDriverWait _wait;
 
             public AddJourneyUiTest()
             {
+                var options = new ChromeOptions();
+                options.AddArgument("--ignore-certificate-errors");
                 _driver = new ChromeDriver();
                 _driver.Manage().Window.Maximize();
                 _wait = new WebDriverWait(_driver, TimeSpan.FromSeconds(20));
