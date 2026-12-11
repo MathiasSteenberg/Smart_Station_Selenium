@@ -74,9 +74,10 @@
                 WaitFor(By.CssSelector("td.clickable-day"));
 
                 // 2. Vælg en tilfældig dag i oktober og klik på den
-                var day = Random.Shared.Next(1, 29);
-                var date = $"{DateTime.Now.Year}-10-{day:00}";
-                WaitFor(By.CssSelector($"td[aria-label='Se rejse for {date}']")).Click();
+                var dage = _driver.FindElements(By.CssSelector("td.clickable-day"));
+                var valgtDag = dage[Random.Shared.Next(dage.Count)];
+                var date = valgtDag.GetAttribute("aria-label")!.Replace("Se rejse for ", "");
+                valgtDag.Click();
 
                 // 3. Tryk på "Tilføj rejse"
                 WaitFor(By.CssSelector(".add-journey-button")).Click();
